@@ -1,10 +1,10 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace MVC02.ViewModels
+namespace MVC02.ViewModels.Plans
 {
     public class UpdateViewModel
     {
-        [Display(Name ="Plan")]
+        [Display(Name = "Plan")]
         public string PlanName { get; set; } = default!;
         [Required(ErrorMessage = "Description  Is Required")]
         [StringLength(200, MinimumLength = 5, ErrorMessage = "Description Must Be Between 5 and 200 chars")]

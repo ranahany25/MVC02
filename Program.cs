@@ -2,6 +2,9 @@ using Microsoft.EntityFrameworkCore;
 using MVC02.Contexts;
 using MVC02.Repositories.Classes;
 using MVC02.Repositories.Interfaces;
+using MVC02.Services.Classes;
+using MVC02.Services.Interfaces;
+using MVC02.Profiles;
 
 namespace MVC02
 {
@@ -20,6 +23,13 @@ namespace MVC02
             });
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IPlanService , PlanService>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(config=>
+            {
+                config.AddProfile(new MappingProfile());
+            });
             #endregion
 
             var app = builder.Build();
