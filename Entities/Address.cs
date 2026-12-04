@@ -2,7 +2,7 @@
 {
     public class Address
     {
-        public int BuldingNumber { get; set; }
+        public int BuildingNumber { get; set; }
         public string City { get; set; } = null!;
         public string Street{ get; set; } = null!;
     }

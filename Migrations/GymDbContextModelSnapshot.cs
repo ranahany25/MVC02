@@ -67,7 +67,7 @@ namespace MVC02.Migrations
                         {
                             b1.IsRequired();
 
-                            b1.Property<int>("BuldingNumber")
+                            b1.Property<int>("BuildingNumber")
                                 .HasColumnType("int");
 
                             b1.Property<string>("City")
@@ -263,7 +263,7 @@ namespace MVC02.Migrations
                         {
                             b1.IsRequired();
 
-                            b1.Property<int>("BuldingNumber")
+                            b1.Property<int>("BuildingNumber")
                                 .HasColumnType("int");
 
                             b1.Property<string>("City")
