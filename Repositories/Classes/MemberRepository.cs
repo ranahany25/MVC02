@@ -6,10 +6,10 @@ using System.Linq.Expressions;
 
 namespace MVC02.Repositories.Classes
 {
-    public class MemberRepository : IMemberRepository
+    public class MemberRepository :GenericRepository<Member>, IMemberRepository
     {
         private readonly GymDbContext _dbContext;
-        public MemberRepository(GymDbContext dbContext)
+        public MemberRepository(GymDbContext dbContext):base(dbContext)
         {
             _dbContext = dbContext;
         }

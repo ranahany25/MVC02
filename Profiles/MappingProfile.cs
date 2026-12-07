@@ -3,6 +3,7 @@ using AutoMapper.Execution;
 using Microsoft.Extensions.Options;
 using MVC02.Entities;
 using MVC02.ViewModels.Members;
+using MVC02.ViewModels.Membership;
 using MVC02.ViewModels.Trainers;
 using Member = MVC02.Entities.Member;
 using Trainer = MVC02.Entities.Trainer;
@@ -14,6 +15,7 @@ namespace MVC02.Profiles
         public MappingProfile()
         {
             MapMember();
+            MapMembership();
         }
         private void MapMember()
         {
@@ -71,6 +73,16 @@ namespace MVC02.Profiles
                     dest.Address.City = src.City;
                     dest.UpdatedAt = DateTime.Now;
                 });
+        }
+
+        private void MapMembership()
+        {
+            CreateMap<Membership, MembershipViewModel>()
+                .ForMember(d => d.MemberName, o => o.MapFrom(s => s.Member.Name))
+                .ForMember(d => d.PlanName, o => o.MapFrom(s => s.Plan.Name));
+
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
         }
     }
 }
