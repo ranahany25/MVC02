@@ -52,6 +52,14 @@ namespace MVC02.Repositories.Classes
                 .FirstOrDefaultAsync(m => m.Id == id, ct);
         }
 
+        public async Task<string?> GetPhotoAsync(int id, CancellationToken ct = default)
+        {
+            return await _dbContext.Members.AsNoTracking()
+                .Where(M => M.Id == id)
+                .Select(M => M.Photo)
+                .FirstOrDefaultAsync(ct);
+        }
+
         public async Task<int> UpdateAsync(CancellationToken ct = default)
         {
             return await SaveAsync(ct);
